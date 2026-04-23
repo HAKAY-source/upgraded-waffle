@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAKAY STORE 🩸 - SENSIS VIP</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Orbitron:wght@700;900&display=swap');
+        
+        :root {
+            --neon-purple: #b026ff;
+            --neon-purple-glow: #d946ef;
+            --dark-bg: #0a0014;
+            --card-bg: #1a0029;
+            --blood-red: #ff004d;
+            --whatsapp: #25D366;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(176, 38, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 77, 0.1) 0%, transparent 50%);
+            color: #fff;
+            padding: 15px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            border: 2px solid var(--neon-purple);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, rgba(26, 0, 41, 0.9), rgba(10, 0, 20, 0.9));
+            box-shadow: 
+                0 0 20px var(--neon-purple),
+                inset 0 0 20px rgba(176, 38, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(176, 38, 255, 0.1), transparent);
+            animation: scan 3s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { transform: translateX(-100%) translateY(-100%); }
+            100% { transform: translateX(100%) translateY(100%); }
+        }
+        
+        .header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3em;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 
+                0 0 10px var(--neon-purple),
+                0 0 20px var(--neon-purple),
+                0 0 40px var(--neon-purple-glow);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header .subtitle {
+            color: var(--neon-purple-glow);
+            font-size: 1.3em;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header .tag {
+            color: var(--blood-red);
+            font-size: 1em;
+            margin-top: 10px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .producto {
+            background: linear-gradient(135deg, var(--card-bg), rgba(26, 0, 41, 0.8));
+            border: 1px solid var(--neon-purple);
+            border-radius: 10px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .producto::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-purple-glow), transparent);
+            animation: slide 2s infinite;
+        }
+        
+        @keyframes slide {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .producto:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 10px 30px rgba(176, 38, 255, 0.6),
+                0 0 40px rgba(176, 38, 255, 0.3);
+            border-color: var(--neon-purple-glow);
+        }
+        
+        .producto-categoria {
+            font-size: 0.85em;
+            color: var(--neon-purple-glow);
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .producto-nombre {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+        
+        .producto-precio {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8em;
+            color: var(--blood-red);
+            font-weight: 900;
+            text-shadow: 0 0 15px var(--blood-red);
+            margin-bottom: 15px;
+        }
+        
+        .btn-comprar {
+            margin-top: auto;
+            padding: 12px;
+            background: var(--whatsapp);
+            color: #fff;
+            text-decoration: none;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1em;
+            font-weight: 700;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.6);
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-comprar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(37, 211, 102, 0.9);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--card-bg), rgba(10, 0, 20, 0.9));
+            border: 2px solid var(--neon-purple);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 0 30px rgba(176, 38, 255, 0.4);
+        }
+        
+        .footer-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5em;
+            color: var(--neon-purple-glow);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .footer-text {
+            color: #fff;
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+        
+        .warning {
+            color: var(--blood-red);
+            font-weight: 700;
+            font-size: 1.2em;
+            margin: 15px 0;
+            text-shadow: 0 0 10px var(--blood-red);
+        }
+        
+        .glitch {
+            animation: glitch 2s infinite;
+        }
+        
+        @keyframes glitch {
+            0%, 100% { text-shadow: 0 0 10px var(--neon-purple), 0 0 20px var(--neon-purple); }
+            25% { text-shadow: -2px 0 var(--blood-red), 2px 0 var(--neon-purple); }
+            50% { text-shadow: 2px 0 var(--blood-red), -2px 0 var(--neon-purple); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="glitch">HAKAY STORE 🩸</h1>
+            <p class="subtitle">SENSIS VIP @HAKAY STORE 👾</p>
+            <p class="tag">PRODUCTOS VIP ENTREGA RÁPIDA ✅️ | 100% XIT 👹</p>
+        </div>
+
+        <div class="products-grid">
+            <div class="producto">
+                <div class="producto-categoria">👇 HEADTREACK NORMAL 👇</div>
+                <div class="producto-nombre">HEADTREACK NORMAL</div>
+                <div class="producto-precio">15K COP 💵</div>
+                <a href="https://wa.me/573228287438?text=Bro%20quiero%20HEADTREACK%20NORMAL%20de%2015K%20COP%20💵" class="btn-comprar" target="_blank">COMPRAR 🛒</a>
+            </div>
+
+            <div class="producto">
+                <div class="producto-categoria">👇 HEADTREACK ÚNICO 👇</div>
+                <div class="producto-nombre">PERSONALIZADO</div>
+                <div class="producto-precio">30K COP 💵</div>
+                <a href="https://wa.me/573228287438?text=Bro%20quiero%20HEADTREACK%20PERSONALIZADO%20de%2030K%20COP%20💵" class="btn-comprar" target="_blank">COMPRAR 🛒</a>
+            </div>
+
+            <div class="producto">
+                <div class="producto-categoria">👇 DNS 👇</div>
+                <div class="producto-nombre">DNS</div>
+                <div class="producto-precio">8K COP 💵</div>
+                <a href="https://wa.me/573228287438?text=Bro%20quiero%20DNS%20de%208K%20COP%20💵" class="btn-comprar" target="_blank">COMPRAR 🛒</a>
+            </div>
+
+            <div class="producto">
+                <div class="producto-categoria">👇 MODIFICACIONES 👇</div>
+                <div class="producto-nombre">MODI</div>
+                <div class="producto-precio">10K COP 💵</div>
+                <a href="https://wa.me/573228287438?text=Bro%20quiero%20MODI%20de%2010K%20COP%20💵%20DEPENDE%20DEL%20MODELO" class="btn-comprar" target="_blank">COMPRAR 🛒</a>
+            </div>
+
+            <div class="producto">
+                <div class="producto-categoria">👇 AUXILIO DE MIRA 👇</div>
+                <div class="producto-nombre">AUXILIO</div>
+                <div class="producto-precio">10K COP 💵</div>
+                <a href="https://wa.me/573228287438?text=Bro%20quiero%20AUXILIO%20DE%20MIRA%20de%2010K%20COP%20💵" class="btn-comprar" target="_blank">COMPRAR 🛒</a>
+            </div>
+
+            <div class="producto">
+                <div class="producto-categoria">👇 MÓDULOS BREVENT 👇</div>
+                <div class="producto-nombre">MÓDULOS</div>
+                <div class="producto-precio">15K COP 💵</div>
+                <a href="https://wa.me/573228287438?text=Bro%20quiero%20MODULOS%20BREVENT%20de%2015K%20COP%20💵" class="btn-comprar" target="_blank">COMPRAR 🛒</a>
+            </div>
+
+            <div class="producto">
+                <div class="producto-categoria">👇 COMANDOS VIP 👇</div>
+                <div class="producto-nombre">VIP</div>
+                <div class="producto-precio">15K COP 💵</div>
+                <a href="https://wa.me/573228287438?text=Bro%20quiero%20COMANDOS%20VIP%20de%2015K%20COP%20💵" class="btn-comprar" target="_blank">COMPRAR 🛒</a>
+            </div>
+
+            <div class="producto">
+                <div class="producto-categoria">👇 SENSI VIP 👇</div>
+                <div class="producto-nombre">SENSI</div>
+                <div class="producto-precio">7K COP 💵</div>
+                <a href="https://wa.me/573228287438?text=Bro%20quiero%20SENSI%20VIP%20de%207K%20COP%20💵" class="btn-comprar" target="_blank">COMPRAR 🛒</a>
+            </div>
+
+            <div class="producto">
+                <div class="producto-categoria">👇 OPTIMIZACIÓN 👇</div>
+                <div class="producto-nombre">OPTIMIZACIÓN</div>
+                <div class="producto-precio">15K COP 💵</div>
+                <a href="https://wa.me/573228287438?text=Bro%20quiero%20OPTIMIZACION%20de%2015K%20COP%20💵" class="btn-comprar" target="_blank">COMPRAR 🛒</a>
+            </div>
+
+            <div class="producto">
+                <div class="producto-categoria">👇 AUXILIO 2° PLANO 👇</div>
+                <div class="producto-nombre">AUXILIO 2°</div>
+                <div class="producto-precio">25K COP 💵</div>
+                <a href="https://wa.me/573228287438?text=Bro%20quiero%20AUXILIO%202°%20PLANO%20de%2025K%20COP%20💵" class="btn-comprar" target="_blank">COMPRAR 🛒</a>
+            </div>
+
+            <div class="producto">
+                <div class="producto-categoria">👇 REGUEDIT 👇</div>
+                <div class="producto-nombre">REGUEDIT</div>
+                <div class="producto-precio">20K COP 💵</div>
+                <a href="https://wa.me/573228287438?text=Bro%20quiero%20REGUEDIT%20de%2020K%20COP%20💵" class="btn-comprar" target="_blank">COMPRAR 🛒</a>
+            </div>
+
+            <div class="producto">
+                <div class="producto-categoria">ETC.</div>
+                <div class="producto-nombre">PAGOS CON DIAMANTES 💎</div>
+                <div class="producto-precio">💎</div>
+                <a href="https://wa.me/573228287438?text=Bro%20quiero%20pagar%20con%20DIAMANTES%20💎%20info%20pls" class="btn-comprar" target="_blank">COMPRAR 🛒</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-title">⚠️ TODO LEGAL CON PRUEBAS DE VENTAS ⚠️</div>
+            <p class="footer-text">COMPRA VIP Y DEJA DE PEGAR TODO AMARILLO</p>
+            <p class="warning">100% XIT 👹</p>
+            <p class="footer-text">NÚMERO DE CONTACTO: +57 322 8287438</p>
+        </div>
+    </div>
+</body>
+</html>
